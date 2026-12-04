@@ -5,3 +5,4 @@ adt7462
 adt7470
 lm85
 dme1737
+nct7904

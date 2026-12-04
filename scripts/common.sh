@@ -96,6 +96,8 @@ dotest ()
 	fi
 	# Don't try to read the attribute if it is write-only
 	perm="$(ls -l "${a[$i]}" | cut -f1 -d' ')"
+	# Strip a trailing "." security-context marker (e.g. from SELinux)
+	perm="${perm%.}"
 	# we can not use "test -r" because that does not work for root
 	if [[ "${perm}" != "--w-------" ]]; then
 	    val=$(cat "${a[$i]}")
